@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-encre: #1a2420;
+  --color-brume: #e7eeea;
+  --color-papier: #f7f8f6;
+  --color-ligne: #d0d8d3;
+  --color-cuivre: #c45c26;
+  --color-cuivre-encre: #8c3d16;
+  --color-encre-doux: #3d4a45;
+  --font-display: var(--font-bricolage), "Avenir Next", sans-serif;
+  --font-serif: var(--font-atkinson), "Avenir Next", sans-serif;
+  --font-mono: var(--font-plex), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--color-brume);
+  color: var(--color-encre);
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+::selection {
+  background: #8c3d16;
+  color: #f7f8f6;
+}
+
+:focus-visible {
+  outline: 3px solid #c45c26;
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  z-index: 50;
+  transform: translateY(-160%);
+  background: var(--color-papier);
+  color: var(--color-encre);
+  padding: 0.6rem 1rem;
+  font-family: var(--font-display);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.fil-cuivre {
+  stroke-dasharray: 640;
+  stroke-dashoffset: 640;
+  animation: tirer-fil 1.6s ease forwards 0.15s;
+}
+
+@keyframes tirer-fil {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fil-cuivre {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+summary {
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
